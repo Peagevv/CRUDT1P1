@@ -1,0 +1,73 @@
+<h2>CRUD con CrudCrud (GET / POST / PUT / DELETE)</h2>
+
+<p>
+  Base URL: <code>{{ 'https://crudcrud.com/api/0d880851d14444289d6e8ff09db11644' }}</code>
+</p>
+
+<hr />
+
+<h3>Crear (POST)</h3>
+<label>UserId:</label>
+<input type="number" [(ngModel)]="createForm.userId" />
+<br /><br />
+
+<label>Title:</label>
+<input type="text" [(ngModel)]="createForm.title" style="width: 360px;" />
+<br /><br />
+
+<label>Body:</label><br />
+<textarea [(ngModel)]="createForm.body" rows="4" cols="60"></textarea>
+<br /><br />
+
+<button (click)="create()" [disabled]="loading">
+  {{ loading ? 'Procesando...' : 'Crear (POST)' }}
+</button>
+
+<hr />
+
+<h3>Lista (GET)</h3>
+<button (click)="loadAll()" [disabled]="loading">
+  {{ loading ? 'Cargando...' : 'Recargar lista (GET)' }}
+</button>
+
+<p *ngIf="error" style="color: red; font-weight: 600;">{{ error }}</p>
+
+<ul>
+  <li *ngFor="let p of posts" style="margin: 10px 0;">
+    <div>
+      <b>ID:</b> <code>{{ p._id }}</code><br />
+      <b>User:</b> {{ p.userId }}<br />
+      <b>Title:</b> {{ p.title }}<br />
+      <b>Body:</b> {{ p.body }}<br />
+    </div>
+
+    <div style="margin-top: 6px;">
+      <button (click)="startEdit(p)" [disabled]="loading">Editar (PUT)</button>
+      <button (click)="remove(p)" [disabled]="loading">Borrar (DELETE)</button>
+    </div>
+
+    <div *ngIf="editingId === p._id" style="margin-top: 10px; padding: 10px; border: 1px solid #ddd;">
+      <h4>Editar registro (PUT)</h4>
+
+      <label>UserId:</label>
+      <input type="number" [(ngModel)]="editForm.userId" />
+      <br /><br />
+
+      <label>Title:</label>
+      <input type="text" [(ngModel)]="editForm.title" style="width: 360px;" />
+      <br /><br />
+
+      <label>Body:</label><br />
+      <textarea [(ngModel)]="editForm.body" rows="3" cols="60"></textarea>
+      <br /><br />
+
+      <button (click)="saveEdit()" [disabled]="loading">Guardar (PUT)</button>
+      <button (click)="cancelEdit()" [disabled]="loading">Cancelar</button>
+    </div>
+  </li>
+</ul>
+
+<hr />
+
+<h3>Última respuesta (debug)</h3>
+<pre *ngIf="lastResponse">{{ lastResponse | json }}</pre>

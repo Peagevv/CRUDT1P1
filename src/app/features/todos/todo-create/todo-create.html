@@ -1,0 +1,25 @@
+<h2>Crear Todo (POST /todos)</h2>
+
+<label>UserId:</label>
+<input type="number" [(ngModel)]="form.userId" />
+
+<br /><br />
+
+<label>Title:</label>
+<input type="text" [(ngModel)]="form.title" style="width: 360px" />
+
+<br /><br />
+
+<label>
+  <input type="checkbox" [(ngModel)]="form.completed" />
+  Completed
+</label>
+
+<br /><br />
+<button (click)="submit()" [disabled]="loading">
+  {{ loading ? "Enviando..." : "Enviar POST" }}
+</button>
+
+<p *ngIf="error" style="color: red">{{ error }}</p>
+
+<pre *ngIf="response">{{ response | json }}</pre>
