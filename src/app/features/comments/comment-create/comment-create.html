@@ -1,0 +1,28 @@
+<h2>Crear Comment (POST /comments)</h2>
+
+<label>PostId:</label>
+<input type="number" [(ngModel)]="form.postId" />
+
+<br /><br />
+
+<label>Name:</label>
+<input type="text" [(ngModel)]="form.name" style="width: 360px" />
+
+<br /><br />
+
+<label>Email:</label>
+<input type="email" [(ngModel)]="form.email" style="width: 360px" />
+
+<br /><br />
+
+<label>Body:</label><br />
+<textarea [(ngModel)]="form.body" rows="5" cols="60"></textarea>
+
+<br /><br />
+<button (click)="submit()" [disabled]="loading">
+  {{ loading ? "Enviando..." : "Enviar POST" }}
+</button>
+
+<p *ngIf="error" style="color: red">{{ error }}</p>
+
+<pre *ngIf="response">{{ response | json }}</pre>

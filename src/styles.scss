@@ -1,0 +1,45 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 24px;
+}
+
+h1 {
+  margin-bottom: 8px;
+}
+
+nav a {
+  text-decoration: none;
+  padding: 6px 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+nav a:hover {
+  background: #f3f3f3;
+}
+
+label {
+  display: inline-block;
+  min-width: 70px;
+  font-weight: 600;
+}
+
+input,
+textarea {
+  padding: 6px;
+  margin-top: 4px;
+}
+
+button {
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+pre {
+  background: #111;
+  color: #eee;
+  padding: 12px;
+  border-radius: 8px;
+  overflow: auto;
+  margin-top: 14px;
+}
