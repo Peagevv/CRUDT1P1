@@ -1,45 +1,81 @@
+/* ====== Estilos globales (Diego Yorel Castelán Silva) ====== */
+
+:root {
+  --card-bg: #ffffff;
+  --border: #e5e7eb;
+  --text: #111827;
+  --muted: #6b7280;
+}
+
 body {
   font-family: Arial, Helvetica, sans-serif;
   margin: 24px;
+  color: var(--text);
+  background: #f6f7fb;
 }
 
-h1 {
-  margin-bottom: 8px;
+h1,
+h2,
+h3 {
+  margin: 0 0 12px 0;
 }
 
-nav a {
-  text-decoration: none;
-  padding: 6px 10px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-}
-
-nav a:hover {
-  background: #f3f3f3;
-}
-
-label {
-  display: inline-block;
-  min-width: 70px;
-  font-weight: 600;
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 16px 0;
 }
 
 input,
 textarea {
-  padding: 6px;
-  margin-top: 4px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  outline: none;
+  width: min(520px, 100%);
+  background: var(--card-bg);
+}
+
+textarea {
+  width: min(720px, 100%);
 }
 
 button {
+  border: 1px solid var(--border);
+  border-radius: 10px;
   padding: 8px 12px;
+  background: #111827;
+  color: white;
   cursor: pointer;
 }
 
-pre {
-  background: #111;
-  color: #eee;
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+ul {
+  padding-left: 18px;
+}
+
+li {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
   padding: 12px;
+}
+
+code {
+  background: #111827;
+  color: #fff;
+  padding: 2px 6px;
   border-radius: 8px;
+}
+
+pre {
+  background: #111827;
+  color: #e5e7eb;
+  padding: 12px;
+  border-radius: 14px;
   overflow: auto;
-  margin-top: 14px;
 }
